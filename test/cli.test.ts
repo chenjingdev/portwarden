@@ -46,7 +46,17 @@ describe('portwarden CLI', () => {
 
     const result = await run(['--next-port', '45000']);
     expect(result.exitCode).toBe(0);
+    expect(result.stdout).toMatch(/^\d+$/);
     expect(Number(result.stdout.trim())).toBeGreaterThan(45_000);
+  });
+
+  it('prints the requested and next available ports as one JSON line', async () => {
+    const result = await run(['--next-port', '5173', '--json']);
+    expect(result.exitCode).toBe(0);
+    expect(result.stdout).not.toContain('\n');
+    const output = JSON.parse(result.stdout);
+    expect(output).toEqual({requestedPort: 5173, nextPort: expect.any(Number)});
+    expect(output.nextPort).toBeGreaterThan(5173);
   });
 
   it('streams parseable NDJSON snapshots and interrupts a long wait promptly', async () => {
