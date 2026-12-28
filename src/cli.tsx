@@ -84,7 +84,8 @@ async function main(): Promise<void> {
     if (options.nextPort >= 65_535) {
       throw new Error('No port exists after 65535.');
     }
-    console.log(await getPort({port: portNumbers(options.nextPort + 1, 65_535)}));
+    const nextPort = await getPort({port: portNumbers(options.nextPort + 1, 65_535)});
+    console.log(options.json ? JSON.stringify({requestedPort: options.nextPort, nextPort}) : nextPort);
     return;
   }
 
@@ -279,7 +280,8 @@ function validateOptions(options: CliOptions): void {
   const operationCount = [options.nextPort !== undefined, options.killPort !== undefined, options.killPid !== undefined, options.reap]
     .filter(Boolean).length;
   if (operationCount > 1) throw new Error('Choose only one of --next-port, --kill-port, --kill-pid, or --reap.');
-  if (operationCount > 0 && (options.all || options.json || options.plain || options.tui || options.zombies || options.watch || options.browser)) {
+  const invalidJson = options.json && options.nextPort === undefined;
+  if (operationCount > 0 && (options.all || invalidJson || options.plain || options.tui || options.zombies || options.watch || options.browser)) {
     throw new Error('Headless actions cannot be combined with display, watch, zombie-listing, browser, or TUI options.');
   }
   if (options.tui && (options.plain || options.json || options.watch || operationCount > 0)) {

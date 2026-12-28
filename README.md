@@ -154,7 +154,7 @@ portwarden --reap --force
 -f, --force               종료 명령에서 SIGKILL 사용
 -w, --watch [seconds]     일반/JSON 출력을 반복 갱신 (기본 2초)
 -b, --browser <name>      이번 TUI에서 사용할 브라우저
-    --next-port <port>    다음 빈 포트 출력
+    --next-port <port>    다음 빈 포트 출력 (`--json`과 함께 쓰면 requestedPort와 nextPort를 한 줄의 JSON으로 출력)
     --kill-port <port>    해당 포트의 작업 묶음 종료(실행 프로그램·워커 포함)
     --kill-pid <pid>      해당 PID가 속한 개발 작업·브라우저 묶음 또는 단독 PID 종료
 ```
